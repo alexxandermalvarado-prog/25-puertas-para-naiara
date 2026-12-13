@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#650d1c">
+<title>25 puertas para Naiara ❤️</title>
+<style>
+:root{--wine:#650d1c;--red:#9e1830;--gold:#e7c778;--cream:#fff6e8;--ink:#4b1720}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at top,#a52a3d 0,#650d1c 48%,#310812 100%);padding:24px 14px 42px}
+.wrap{max-width:900px;margin:auto;text-align:center}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font:12px Arial,sans-serif}
+h1{font-size:clamp(34px,7vw,60px);line-height:1.02;margin:12px 0;color:#ffe9b5;text-shadow:0 3px 15px #26040a}
+.subtitle{font-size:17px;line-height:1.6;max-width:590px;margin:0 auto 25px;color:#ffe9df}
+.ornament{color:var(--gold);font-size:24px;margin:12px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:680px;margin:25px auto}
+.door{min-height:104px;border:1px solid #f2d58b;border-radius:12px;background:linear-gradient(145deg,#c43b4d,#791126 65%,#4b0b19);color:#ffe9b5;box-shadow:inset 0 0 0 3px #ffffff12,0 5px 12px #21030a66;cursor:pointer;position:relative;transition:transform .18s,filter .18s;padding:8px 3px;font-family:Georgia,serif}
+.door:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.door:focus-visible{outline:3px solid white;outline-offset:3px}
+.door .num{font-size:clamp(23px,5vw,34px);display:block;color:var(--gold)}
+.door .heart{font-size:15px;display:block;margin-top:5px}
+.door.opened{background:linear-gradient(145deg,#f7e6bd,#d6ad62);color:#5a1420;border-color:#fff0c8}
+.door.opened .num{color:#74162a}
+.note{font:13px Arial,sans-serif;color:#f8dca9;margin:12px auto 0}
+.footer{color:#eacb9b;font-size:14px;line-height:1.6;margin-top:26px}
+.modal{position:fixed;inset:0;background:#170309d9;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.modal.show{display:flex}
+.paper{width:min(520px,100%);background:linear-gradient(145deg,#fff8e9,#f1dfbd);color:#551321;border:2px solid #d5ae60;border-radius:18px;padding:28px 24px 24px;box-shadow:0 20px 70px #0009;position:relative}
+.paper .day{font:12px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9a6b24}
+.paper h2{font-size:29px;margin:12px 0;color:#7a1729}
+.paper p{font-size:18px;line-height:1.65;white-space:pre-line;margin:0 0 20px}
+.close{border:0;border-radius:30px;background:#74162a;color:#fff2d6;padding:11px 22px;font-size:15px;cursor:pointer}
+.small{font:12px Arial,sans-serif;color:#8b5b36;margin-top:14px}
+@media(max-width:520px){body{padding:22px 10px 32px}.grid{gap:7px}.door{min-height:82px;border-radius:9px}.door .heart{font-size:12px}.paper{padding:24px 20px}.paper p{font-size:17px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="eyebrow">Una sorpresa hecha con amor</div>
+  <div class="ornament">✦ ❧ ✦</div>
+  <h1>25 puertas<br>para Naiara</h1>
+  <p class="subtitle">Detrás de cada puertita hay un pedacito de lo que quiero decirte. Abrí una por una y descubrí tu sorpresa. ❤️</p>
+  <div class="eyebrow">Diciembre · hasta Navidad</div>
+  <section class="grid" id="grid" aria-label="Calendario de 25 puertas"></section>
+  <p class="note">Tocá cualquier puerta para descubrir lo que guarda.</p>
+  <div class="footer">Con cariño, para vos.<br><span style="color:#e7c778">Que la magia de estos días también te encuentre.</span> ✨</div>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <article class="paper">
+    <div class="day" id="dayLabel">Puerta 1</div>
+    <h2 id="modalTitle">Una razón para sonreír</h2>
+    <p id="message"></p>
+    <button class="close" id="close">Cerrar ❤️</button>
+    <div class="small">Un detalle de mí para vos</div>
+  </article>
+</div>
+<script>
+const surprises = [
+["Una razón para sonreír","Ojalá hoy encuentres un motivo para sonreír, aunque sea chiquito. Y si no aparece, quiero intentar ser uno de ellos. ❤️"],
+["Un deseo","Deseo que nunca te falten motivos para sentirte querida, acompañada y orgullosa de la persona que sos."],
+["Un abrazo a distancia","Este es un abrazo de esos que duran un poquito más, que no necesitan palabras y que dicen: estoy acá."],
+["Lo que admiro de vos","Admiro tu forma de ser, esos detalles que te hacen única y la manera en que podés iluminar un día común."],
+["Un ratito para vos","Hoy quiero recordarte que también merecés descansar, mimarte y dejar que te cuiden. No tenés que poder con todo."],
+["Una canción","Elegí una canción que te haga pensar en algo lindo. Cuando la escuches, imaginá que te la estoy dedicando."],
+["Un recuerdo","Guardá un recuerdo lindo de nosotros. A veces los momentos más simples terminan siendo los que más atesoramos."],
+["Un beso pendiente","Te debo un beso lento, de esos que hacen que el mundo espere un ratito. 💋"],
+["Una promesa pequeña","Prometo intentar demostrarte con hechos, y no solamente con palabras, lo importante que sos para mí."],
+["Tu belleza","No es solamente lo que se ve: también está en tus gestos, tus ocurrencias, tu sensibilidad y tu manera de mirar el mundo."],
+["Un dulce imaginario","Vale por tu dulce favorito, acompañado de una sonrisa y de mi mejor intento por adivinar cuál querés."],
+["Una cita","Quiero compartir un momento lindo con vos: sin apuro, sin distracciones, solamente disfrutando de estar juntos."],
+["Gracias","Gracias por cada charla, cada risa y cada instante compartido. Hay cosas que parecen pequeñas, pero para mí valen muchísimo."],
+["Una flor","Si pudiera, hoy aparecería con una flor para vos. No hace falta una fecha especial para recordarte que sos importante."],
+["Un deseo para vos","Que se te cumplan esos sueños que guardás en silencio y que nunca dudes de todo lo lindo que merecés."],
+["Un mimo","Hoy te toca recibir cariño. Vale por una caricia en el pelo, un abrazo calentito y un ratito de tranquilidad."],
+["Una aventura","Ojalá nos esperen lugares nuevos, anécdotas inesperadas y muchas historias que algún día recordemos con una sonrisa."],
+["Una palabra","Si tuviera que elegir una palabra para vos, sería especial. Porque no hay otra persona exactamente como vos."],
+["Cuando tengas un día difícil","Si hoy pesa un poquito todo, respirá. No tenés que resolverlo todo ahora. Ojalá estas palabras te hagan sentir acompañada."],
+["Un plan sencillo","Vale por una tarde de mates, algo rico, música y una charla que se alargue sin mirar la hora."],
+["Una lista","Tres cosas que me encantan de vos: tu forma de sonreír, tus pequeños detalles y todo eso que te hace ser Naiara."],
+["Un deseo compartido","Deseo que sigamos sumando momentos sinceros, cuidándonos y aprendiendo a querernos cada día un poquito mejor."],
+["Una sorpresa","Hoy la sorpresa es esta: hay alguien que se tomó el tiempo de preparar 25 puertitas solamente para verte sonreír."],
+["Nochebuena","Que esta noche te encuentre rodeada de paz, cariño y cosas bonitas. Ojalá nunca te falten razones para ilusionarte."],
+["Feliz Navidad, Naiara","Llegaste a la última puerta. Preparé estas 25 pequeñas sorpresas porque quería regalarte tiempo, palabras y cariño. Feliz Navidad. Ojalá la vida nos siga regalando momentos hermosos. ❤️"]
+];
+const grid=document.getElementById('grid'), modal=document.getElementById('modal');
+surprises.forEach((item,i)=>{
+ const b=document.createElement('button'); b.className='door'; b.type='button';
+ b.setAttribute('aria-label',`Abrir puerta ${i+1}`);
+ b.innerHTML=`<span class="num">${String(i+1).padStart(2,'0')}</span><span class="heart">✦</span>`;
+ b.addEventListener('click',()=>{
+   document.getElementById('dayLabel').textContent=`Puerta ${i+1} de 25`;
+   document.getElementById('modalTitle').textContent=item[0];
+   document.getElementById('message').textContent=item[1];
+   modal.classList.add('show'); b.classList.add('opened');
+ });
+ grid.appendChild(b);
+});
+document.getElementById('close').addEventListener('click',()=>modal.classList.remove('show'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('show')});
+</script>
+</body>
+</html>
